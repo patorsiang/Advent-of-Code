@@ -10,7 +10,7 @@ rows = len(grid)
 cols = len(grid[0])
 count = 0
 
-# TODO: loop over x (row), y (column), and side length c (starts at 1)
+# loop over x (row), y (column), and side length c (starts at 1)
 #       corners: (x, y) (x, y+c) (x+c, y) (x+c, y+c)
 #       if all four are "#", count += 1
 
