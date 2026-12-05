@@ -1,3 +1,5 @@
 # Puzzle inputs are per-user; AoC asks not to publish them
 **/input.txt
 .venv/
+__pycache__/
+.vscode/
