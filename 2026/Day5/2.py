@@ -21,14 +21,12 @@ known = set([0])                            # numbers found so far
 frontier = set([0])                         # numbers found last round, not yet explored
 
 while frontier:
-    next = set()
+    new = set()
     for number in frontier:
         for button in buttons:
             result = press(number, button)
             if result not in known:
                 known.add(result)
-                next.add(result)
-    frontier = next                            # only explore what's new
-
-print("Sum of known numbers:", sum(known))
+                new.add(result)
+    frontier = new                             # only explore what's new
 print(sum(known))  # small_input.txt should give 35332647

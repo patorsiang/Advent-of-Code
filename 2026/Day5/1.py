@@ -9,7 +9,6 @@ with open(path) as file:
 # parse text into a list of buttons, e.g. "[*9]" -> something you can apply
 #       example buttons: [9] [*9] [/2] [1->9] [oct] [bksp]
 buttons = text.split()
-print(buttons)
 
 # one function per button kind; check against the page's examples:
 #       append: 0 -[3]-> 3 -[3]-> 33       multiply: 123 -[*11]-> 1353
@@ -34,16 +33,15 @@ def apply_button(number, button):
             return int(str(number)[:-1]) if len(str(number)) > 1 else 0
     return number
 
-# find every number reachable with at most 3 presses (0 presses = the starting 0)
-reachable = {0}
-for button1 in buttons:
-    reachable.add(apply_button(0, button1))
-    print(f"After pressing {button1}: {reachable}")
-    for button2 in buttons:
-        reachable.add(apply_button(apply_button(0, button1), button2))
-        print(f"After pressing {button1} and {button2}: {reachable}")
-        for button3 in buttons:
-            reachable.add(apply_button(apply_button(apply_button(0, button1), button2), button3))
-            print(f"After pressing {button1}, {button2}, and {button3}: {reachable}")
+# only run the search when executed directly, not when 2.py imports apply_button
+if __name__ == "__main__":
+    # find every number reachable with at most 3 presses (0 presses = the starting 0)
+    reachable = {0}
+    for button1 in buttons:
+        reachable.add(apply_button(0, button1))
+        for button2 in buttons:
+            reachable.add(apply_button(apply_button(0, button1), button2))
+            for button3 in buttons:
+                reachable.add(apply_button(apply_button(apply_button(0, button1), button2), button3))
 
-print(sum(reachable))  # small_input.txt should give 4268
+    print(sum(reachable))  # small_input.txt should give 4268
