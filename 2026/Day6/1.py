@@ -48,10 +48,12 @@ def drop_corner_n_edge():
       if link in instruction_map:
         instruction_map[link].discard(key)
 
-center = get_key_by_value()
 
-while len(center) > 1:
-  drop_corner_n_edge()
+if __name__ == "__main__":
   center = get_key_by_value()
 
-print(center)
+  while len(center) > 1:
+    drop_corner_n_edge()
+    center = get_key_by_value()
+
+  print(center)
