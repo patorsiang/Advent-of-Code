@@ -29,16 +29,17 @@ for instruction in instructions:
 def add (a, b):
   return tuple(a + b for a, b in zip(a, b))
 
-while not isinstance(points['SHOVEL'], tuple):
-  for k, v in points.items():
-    if type(v) is not tuple:
-      if 'base' in v:
-        base = points.get(v['base'])
-        if isinstance(base, tuple):
-          points[k] = add(base, v['d'])
-      else:
-        a = points.get(v['a'])
-        b = points.get(v['b'])
-        if isinstance(a, tuple) and isinstance(b, tuple):
-          points[k] = tuple(x / 2 for x in add(a, b))
-print(points['SHOVEL'])
+if __name__ == '__main__':
+  while not isinstance(points['SHOVEL'], tuple):
+    for k, v in points.items():
+      if type(v) is not tuple:
+        if 'base' in v:
+          base = points.get(v['base'])
+          if isinstance(base, tuple):
+            points[k] = add(base, v['d'])
+        else:
+          a = points.get(v['a'])
+          b = points.get(v['b'])
+          if isinstance(a, tuple) and isinstance(b, tuple):
+            points[k] = tuple(x / 2 for x in add(a, b))
+  print(points['SHOVEL'])
